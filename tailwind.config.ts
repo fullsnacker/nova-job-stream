@@ -1,3 +1,4 @@
+
 import type { Config } from "tailwindcss";
 
 export default {
@@ -52,6 +53,19 @@ export default {
 					DEFAULT: 'hsl(var(--card))',
 					foreground: 'hsl(var(--card-foreground))'
 				},
+				nova: {
+					50: '#f0f1fe',
+					100: '#e4e5fd',
+					200: '#cdcefa',
+					300: '#afaef6',
+					400: '#9b87f5',
+					500: '#8a6aec',
+					600: '#7e69ab',
+					700: '#6c4ad4',
+					800: '#5b3db8',
+					900: '#4a3492',
+					950: '#2a1d5a',
+				},
 				sidebar: {
 					DEFAULT: 'hsl(var(--sidebar-background))',
 					foreground: 'hsl(var(--sidebar-foreground))',
@@ -84,11 +98,18 @@ export default {
 					to: {
 						height: '0'
 					}
+				},
+				'ping': {
+					'75%, 100%': {
+						transform: 'scale(1.5)',
+						opacity: '0',
+					}
 				}
 			},
 			animation: {
 				'accordion-down': 'accordion-down 0.2s ease-out',
-				'accordion-up': 'accordion-up 0.2s ease-out'
+				'accordion-up': 'accordion-up 0.2s ease-out',
+				'ping': 'ping 1.5s cubic-bezier(0, 0, 0.2, 1) infinite'
 			}
 		}
 	},
