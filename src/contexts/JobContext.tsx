@@ -144,7 +144,7 @@ export const JobProvider = ({ children }: { children: ReactNode }) => {
 
     //make an axios call to update the status in the backend
     axios
-      .post("http://localhost:3000/updateJobStatus", { jobId, status })
+      .post("http://localhost:3000/updateJobStatus", { id: jobId, status })
       .then((response) => {
         console.log("Job status updated successfully:", response.data);
       })
