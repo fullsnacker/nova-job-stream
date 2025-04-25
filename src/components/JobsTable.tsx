@@ -69,6 +69,7 @@ export function JobsTable() {
               <TableHead>Position</TableHead>
               <TableHead className="hidden md:table-cell">Location</TableHead>
               <TableHead className="hidden md:table-cell">Date</TableHead>
+              <TableHead className="hidden md:table-cell">Minutes</TableHead>
               <TableHead className="hidden w-[110px] sm:table-cell">
                 Status
               </TableHead>
@@ -131,7 +132,10 @@ export function JobsTable() {
                     {job.location}
                   </TableCell>
                   <TableCell className="hidden md:table-cell text-sm text-muted-foreground">
-                    {job.dateAgoString}
+                    {job.parsedDateAgo}
+                  </TableCell>
+                  <TableCell className="hidden md:table-cell text-sm text-muted-foreground">
+                    {job.timeDiffInMinutes}
                   </TableCell>
                   <TableCell className="hidden sm:table-cell">
                     <span

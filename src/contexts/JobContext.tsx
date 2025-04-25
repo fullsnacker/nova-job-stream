@@ -86,7 +86,7 @@ export const JobProvider = ({ children }: { children: ReactNode }) => {
     // Set up polling every 2 minutes
     const interval = setInterval(() => {
       checkForNewJobs();
-    }, 5 * 60 * 1000);
+    }, 60 * 1000);
 
     return () => clearInterval(interval);
   }, [jobs]);
@@ -99,18 +99,38 @@ export const JobProvider = ({ children }: { children: ReactNode }) => {
       .get("http://localhost:3000/getPositions")
       .then((response) => {
         const newJobs = response.data;
-        console.log("response" + newJobs);
 
         const existingIds = new Set(jobs.map((job) => job.id));
-
         const filteredJobs = newJobs.filter((job) => !existingIds.has(job.id));
+        const completeJobs = [...jobs, ...filteredJobs];
 
-        console.log(filteredJobs.length);
-
-        console.log(JSON.stringify(jobs));
+        //calculate timeDiffInMinutes for each complete job
+        completeJobs.forEach((job) => {
+          const postDate = new Date(job.parsedDateAgo);
+          console.log(job.parsedDateAgo);
+          const currentDate = new Date();
+          const timeDiffInMinutes = Math.floor(
+            (currentDate.getTime() - postDate.getTime()) / 60000
+          );
+          console.log(timeDiffInMinutes);
+          if (timeDiffInMinutes > 60) {
+            job.timeDiffInMinutes = `${Math.floor(
+              timeDiffInMinutes / 60
+            )} hours ago`;
+          } else {
+            job.timeDiffInMinutes = `${timeDiffInMinutes} minutes ago`;
+          }
+        });
 
         if (filteredJobs.length > 0) {
-          setJobs((prevJobs) => [...prevJobs, ...filteredJobs]);
+          console.log("Sorting");
+          //sort complete jobs by timeDiffInMinutes
+          completeJobs.sort(
+            (a, b) =>
+              new Date(a.timeDiffInMinutes).getTime() -
+              new Date(b.timeDiffInMinutes).getTime()
+          );
+
           setHasNewJobs(true);
           playNotificationSound();
           toast({
@@ -120,6 +140,7 @@ export const JobProvider = ({ children }: { children: ReactNode }) => {
             duration: 5000,
           });
         }
+        setJobs(completeJobs);
       })
       .catch((error) => {
         console.error("Error fetching new jobs:", error);

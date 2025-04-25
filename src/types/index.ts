@@ -1,5 +1,4 @@
-
-export type JobStatus = 'To Review' | 'Rejected' | 'Accepted';
+export type JobStatus = "To Review" | "Rejected" | "Accepted";
 
 export interface Job {
   id?: string;
@@ -14,4 +13,5 @@ export interface Job {
   dateAgoString: string;
   status?: JobStatus;
   companyLogo?: string;
+  timeDiffInMinutes?: string;
 }
