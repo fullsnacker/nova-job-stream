@@ -8,6 +8,7 @@ import {
   ReactNode,
 } from "react";
 import { Job, JobStatus } from "@/types";
+import axios from "axios";
 import { DEFAULT_JOBS, LOCAL_STORAGE_KEY } from "@/constants";
 import { v4 as uuidv4 } from "uuid";
 import { toast } from "@/components/ui/use-toast";
@@ -89,51 +90,45 @@ export const JobProvider = ({ children }: { children: ReactNode }) => {
     // Set up polling every 2 minutes
     const interval = setInterval(() => {
       checkForNewJobs();
-    }, 2 * 10 * 1000);
+    }, 5 * 60 * 1000);
 
     return () => clearInterval(interval);
   }, []);
 
   // Simulated function to check for new jobs
   const checkForNewJobs = () => {
-    // In a real app, this would make an API call
-    // For now we'll simulate by randomly deciding if there's a new job
-    const shouldAddNewJob = Math.random() > 0; // 30% chance of new job
+    console.log("Checking for recent jobs...");
+    //creation an axios call
+    axios
+      .get("http://localhost:3000/getRecentPositions")
+      .then((response) => {
+        const newJobs = response.data;
+        console.log("response" + newJobs);
 
-    if (shouldAddNewJob) {
-      const newJobTemplates = DEFAULT_JOBS.slice(0, 3);
-      const existingUrls = jobs.map((job) => job.jobUrl);
+        // Check for new jobs by comparing with existing jobs with id field
+        const existingJobs = jobs.map((job) => job.id);
+        const newJobIdentifiers = newJobs.map((job) => job.id);
+        const uniqueNewJobs = newJobs.filter(
+          (job) => !existingJobs.includes(job.id)
+        );
 
-      // Create a "new" job by modifying a template
-      const newJob: Job = {
-        ...newJobTemplates[Math.floor(Math.random() * newJobTemplates.length)],
-        id: uuidv4(),
-        position: `New ${Math.floor(Math.random() * 1000)} - ${
-          newJobTemplates[0].position
-        }`,
-        jobUrl: `https://example.com/job${Date.now()}`, // Ensure unique URL
-        postDate: new Date().toISOString().split("T")[0],
-        searchDate: new Date().toLocaleString(),
-        parsedDateAgo: new Date().toLocaleString(),
-        dateAgoString: "just now",
-      };
+        console.log(uniqueNewJobs.length);
 
-      // Only add if this URL doesn't exist
-      if (!existingUrls.includes(newJob.jobUrl)) {
-        setJobs((prevJobs) => [newJob, ...prevJobs]);
-        setHasNewJobs(true);
-
-        // Play a notification sound
-        playNotificationSound();
-
-        // Show toast notification
-        toast({
-          title: "New Job Listing",
-          description: `${newJob.position} at ${newJob.company}`,
-          duration: 5000,
-        });
-      }
-    }
+        if (uniqueNewJobs.length > 0) {
+          setJobs((prevJobs) => [...prevJobs, ...uniqueNewJobs]);
+          setHasNewJobs(true);
+          playNotificationSound();
+          toast({
+            title: `${uniqueNewJobs.length} New Job/s Listing`,
+            description: `${uniqueNewJobs.length} Added`,
+            // description: `${newJobs[0].position} at ${newJobs[0].company}`,
+            duration: 5000,
+          });
+        }
+      })
+      .catch((error) => {
+        console.error("Error fetching new jobs:", error);
+      });
   };
 
   const playNotificationSound = () => {
@@ -151,6 +146,21 @@ export const JobProvider = ({ children }: { children: ReactNode }) => {
       prevJobs.map((job) => (job.id === jobId ? { ...job, status } : job))
     );
     clearNotification();
+
+    //make an axios call to update the status in the backend
+    axios
+      .post("http://localhost:3000/updateJobStatus", { jobId, status })
+      .then((response) => {
+        console.log("Job status updated successfully:", response.data);
+      })
+      .catch((error) => {
+        console.error("Error updating job status:", error);
+      });
+    toast({
+      title: "Job Status Updated",
+      description: `Job status has been updated to ${status}`,
+      duration: 5000,
+    });
   };
 
   const resetToDefaults = () => {
@@ -161,7 +171,38 @@ export const JobProvider = ({ children }: { children: ReactNode }) => {
     toast({
       title: "Reset Complete",
       description: "All job data has been reset to defaults",
+      duration: 5000,
     });
+    console.log("Checking for All jobs...");
+    //creation an axios call
+    axios
+      .get("http://localhost:3000/getAllPositions")
+      .then((response) => {
+        const newJobs = response.data;
+        console.log("response" + newJobs);
+
+        const existingJobs = jobs.map(
+          (job) => `${job.position}-${job.company}`
+        );
+        const newJobIdentifiers = newJobs.map(
+          (job) => `${job.position}-${job.company}`
+        );
+        const uniqueNewJobs = newJobs.filter(
+          (job) => !existingJobs.includes(`${job.position}-${job.company}`)
+        );
+
+        setJobs((prevJobs) => [...prevJobs, ...uniqueNewJobs]);
+        setHasNewJobs(true);
+        playNotificationSound();
+        toast({
+          title: `${uniqueNewJobs.length} New Job/s Listing`,
+          description: `${newJobs[0].position} at ${newJobs[0].company}`,
+          duration: 5000,
+        });
+      })
+      .catch((error) => {
+        console.error("Error fetching new jobs:", error);
+      });
   };
 
   const downloadJobsAsJson = () => {

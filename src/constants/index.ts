@@ -1,18 +1,34 @@
-
 import { Job } from "@/types";
-import { v4 as uuidv4 } from 'uuid';
+import { v4 as uuidv4 } from "uuid";
 
 // Sample logos for demo purposes
 const sampleLogos = [
-  'https://upload.wikimedia.org/wikipedia/commons/4/44/Microsoft_logo.svg',
-  'https://upload.wikimedia.org/wikipedia/commons/f/fa/Apple_logo_black.svg',
-  'https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg',
-  'https://upload.wikimedia.org/wikipedia/commons/5/51/IBM_logo.svg',
-  'https://upload.wikimedia.org/wikipedia/commons/9/96/Microsoft_logo_%282012%29.svg',
-  'https://upload.wikimedia.org/wikipedia/commons/4/4a/Amazon_icon.svg',
+  "https://upload.wikimedia.org/wikipedia/commons/4/44/Microsoft_logo.svg",
+  "https://upload.wikimedia.org/wikipedia/commons/f/fa/Apple_logo_black.svg",
+  "https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg",
+  "https://upload.wikimedia.org/wikipedia/commons/5/51/IBM_logo.svg",
+  "https://upload.wikimedia.org/wikipedia/commons/9/96/Microsoft_logo_%282012%29.svg",
+  "https://upload.wikimedia.org/wikipedia/commons/4/4a/Amazon_icon.svg",
 ];
 
 export const DEFAULT_JOBS: Job[] = [
+  {
+    id: uuidv4(),
+    searchDate: "04/23/2025, 03:01:35 PM",
+    postDate: "2025-04-23",
+    position: "TEST",
+    company: "TEST Corp",
+    location: "San Francisco, CA",
+    jobUrl: "https://example.com/job1",
+    easyApply: "Apply Now",
+    parsedDateAgo: "04/23/2025, 09:01:35 AM",
+    dateAgoString: "6 hours ago",
+    status: "To Review",
+    companyLogo: sampleLogos[0],
+  },
+];
+
+export const DEFAULT_JOBS2: Job[] = [
   {
     id: uuidv4(),
     searchDate: "04/23/2025, 03:01:35 PM",
@@ -25,7 +41,7 @@ export const DEFAULT_JOBS: Job[] = [
     parsedDateAgo: "04/23/2025, 09:01:35 AM",
     dateAgoString: "6 hours ago",
     status: "To Review",
-    companyLogo: sampleLogos[0]
+    companyLogo: sampleLogos[0],
   },
   {
     id: uuidv4(),
@@ -39,7 +55,7 @@ export const DEFAULT_JOBS: Job[] = [
     parsedDateAgo: "04/22/2025, 01:30:00 PM",
     dateAgoString: "1 day ago",
     status: "To Review",
-    companyLogo: sampleLogos[1]
+    companyLogo: sampleLogos[1],
   },
   {
     id: uuidv4(),
@@ -53,7 +69,7 @@ export const DEFAULT_JOBS: Job[] = [
     parsedDateAgo: "04/21/2025, 10:15:20 AM",
     dateAgoString: "2 days ago",
     status: "To Review",
-    companyLogo: sampleLogos[2]
+    companyLogo: sampleLogos[2],
   },
   {
     id: uuidv4(),
@@ -67,7 +83,7 @@ export const DEFAULT_JOBS: Job[] = [
     parsedDateAgo: "04/20/2025, 08:45:12 AM",
     dateAgoString: "3 days ago",
     status: "To Review",
-    companyLogo: sampleLogos[3]
+    companyLogo: sampleLogos[3],
   },
   {
     id: uuidv4(),
@@ -81,7 +97,7 @@ export const DEFAULT_JOBS: Job[] = [
     parsedDateAgo: "04/19/2025, 03:20:45 PM",
     dateAgoString: "4 days ago",
     status: "Rejected",
-    companyLogo: sampleLogos[4]
+    companyLogo: sampleLogos[4],
   },
   {
     id: uuidv4(),
@@ -95,7 +111,7 @@ export const DEFAULT_JOBS: Job[] = [
     parsedDateAgo: "04/18/2025, 11:30:00 AM",
     dateAgoString: "5 days ago",
     status: "Accepted",
-    companyLogo: sampleLogos[5]
+    companyLogo: sampleLogos[5],
   },
   {
     id: uuidv4(),
@@ -109,7 +125,7 @@ export const DEFAULT_JOBS: Job[] = [
     parsedDateAgo: "04/17/2025, 09:15:30 AM",
     dateAgoString: "6 days ago",
     status: "To Review",
-    companyLogo: sampleLogos[0]
+    companyLogo: sampleLogos[0],
   },
   {
     id: uuidv4(),
@@ -123,7 +139,7 @@ export const DEFAULT_JOBS: Job[] = [
     parsedDateAgo: "04/16/2025, 02:45:20 PM",
     dateAgoString: "1 week ago",
     status: "To Review",
-    companyLogo: sampleLogos[1]
+    companyLogo: sampleLogos[1],
   },
   {
     id: uuidv4(),
@@ -137,7 +153,7 @@ export const DEFAULT_JOBS: Job[] = [
     parsedDateAgo: "04/15/2025, 10:30:15 AM",
     dateAgoString: "1 week ago",
     status: "Rejected",
-    companyLogo: sampleLogos[2]
+    companyLogo: sampleLogos[2],
   },
   {
     id: uuidv4(),
@@ -151,7 +167,7 @@ export const DEFAULT_JOBS: Job[] = [
     parsedDateAgo: "04/14/2025, 09:00:00 AM",
     dateAgoString: "1 week ago",
     status: "To Review",
-    companyLogo: sampleLogos[3]
+    companyLogo: sampleLogos[3],
   },
   {
     id: uuidv4(),
@@ -165,7 +181,7 @@ export const DEFAULT_JOBS: Job[] = [
     parsedDateAgo: "04/13/2025, 01:15:30 PM",
     dateAgoString: "1 week ago",
     status: "To Review",
-    companyLogo: sampleLogos[4]
+    companyLogo: sampleLogos[4],
   },
   {
     id: uuidv4(),
@@ -179,8 +195,8 @@ export const DEFAULT_JOBS: Job[] = [
     parsedDateAgo: "04/12/2025, 11:45:00 AM",
     dateAgoString: "1 week ago",
     status: "Accepted",
-    companyLogo: sampleLogos[5]
+    companyLogo: sampleLogos[5],
   },
 ];
 
-export const LOCAL_STORAGE_KEY = 'nova_jobs';
+export const LOCAL_STORAGE_KEY = "nova_jobs";
