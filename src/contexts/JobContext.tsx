@@ -35,11 +35,11 @@ export const JobProvider = ({ children }: { children: ReactNode }) => {
   const [textFilter, setTextFilter] = useState<string>("");
   const [filteredJobs, setFilteredJobs] = useState<Job[]>([]);
   const [hasNewJobs, setHasNewJobs] = useState<boolean>(false);
+  const [loading, setLoading] = useState<boolean>(true);
 
   // Initialize jobs from localStorage or default
   useEffect(() => {
     const storedJobs = localStorage.getItem(LOCAL_STORAGE_KEY);
-
     if (storedJobs) {
       setJobs(JSON.parse(storedJobs));
     } else {
@@ -84,16 +84,13 @@ export const JobProvider = ({ children }: { children: ReactNode }) => {
 
   // Mock polling for new jobs
   useEffect(() => {
-    // Initial check for new jobs
-    checkForNewJobs();
-
     // Set up polling every 2 minutes
     const interval = setInterval(() => {
       checkForNewJobs();
-    }, 5 * 60 * 1000);
+    }, 10 * 1000);
 
     return () => clearInterval(interval);
-  }, []);
+  }, [jobs]);
 
   // Simulated function to check for new jobs
   const checkForNewJobs = () => {
@@ -105,22 +102,21 @@ export const JobProvider = ({ children }: { children: ReactNode }) => {
         const newJobs = response.data;
         console.log("response" + newJobs);
 
-        // Check for new jobs by comparing with existing jobs with id field
-        const existingJobs = jobs.map((job) => job.id);
-        const newJobIdentifiers = newJobs.map((job) => job.id);
-        const uniqueNewJobs = newJobs.filter(
-          (job) => !existingJobs.includes(job.id)
-        );
+        const existingIds = new Set(jobs.map((job) => job.id));
 
-        console.log(uniqueNewJobs.length);
+        const filteredJobs = newJobs.filter((job) => !existingIds.has(job.id));
 
-        if (uniqueNewJobs.length > 0) {
-          setJobs((prevJobs) => [...prevJobs, ...uniqueNewJobs]);
+        console.log(filteredJobs.length);
+
+        console.log(JSON.stringify(jobs));
+
+        if (filteredJobs.length > 0) {
+          setJobs((prevJobs) => [...prevJobs, ...filteredJobs]);
           setHasNewJobs(true);
           playNotificationSound();
           toast({
-            title: `${uniqueNewJobs.length} New Job/s Listing`,
-            description: `${uniqueNewJobs.length} Added`,
+            title: `New Job/s Listing`,
+            description: `${filteredJobs.length} Added`,
             // description: `${newJobs[0].position} at ${newJobs[0].company}`,
             duration: 5000,
           });
@@ -181,22 +177,21 @@ export const JobProvider = ({ children }: { children: ReactNode }) => {
         const newJobs = response.data;
         console.log("response" + newJobs);
 
-        const existingJobs = jobs.map(
-          (job) => `${job.position}-${job.company}`
-        );
-        const newJobIdentifiers = newJobs.map(
-          (job) => `${job.position}-${job.company}`
-        );
-        const uniqueNewJobs = newJobs.filter(
-          (job) => !existingJobs.includes(`${job.position}-${job.company}`)
+        const filteredJobs = newJobs.filter(
+          (job) => !jobs.some((existing) => existing.id === job.id)
         );
 
-        setJobs((prevJobs) => [...prevJobs, ...uniqueNewJobs]);
+        const existingJobs = jobs.map((job) => job.id);
+        const uniqueNewJobs = newJobs.filter(
+          (job) => !existingJobs.includes(job.id)
+        );
+
+        setJobs((prevJobs) => [...prevJobs, ...filteredJobs]);
         setHasNewJobs(true);
         playNotificationSound();
         toast({
-          title: `${uniqueNewJobs.length} New Job/s Listing`,
-          description: `${newJobs[0].position} at ${newJobs[0].company}`,
+          title: `New Job/s Listing`,
+          description: `${filteredJobs.length} Added`,
           duration: 5000,
         });
       })

@@ -12,20 +12,20 @@ const sampleLogos = [
 ];
 
 export const DEFAULT_JOBS: Job[] = [
-  {
-    id: uuidv4(),
-    searchDate: "04/23/2025, 03:01:35 PM",
-    postDate: "2025-04-23",
-    position: "TEST",
-    company: "TEST Corp",
-    location: "San Francisco, CA",
-    jobUrl: "https://example.com/job1",
-    easyApply: "Apply Now",
-    parsedDateAgo: "04/23/2025, 09:01:35 AM",
-    dateAgoString: "6 hours ago",
-    status: "To Review",
-    companyLogo: sampleLogos[0],
-  },
+  // {
+  //   id: uuidv4(),
+  //   searchDate: "04/23/2025, 03:01:35 PM",
+  //   postDate: "2025-04-23",
+  //   position: "TEST",
+  //   company: "TEST Corp",
+  //   location: "San Francisco, CA",
+  //   jobUrl: "https://example.com/job1",
+  //   easyApply: "Apply Now",
+  //   parsedDateAgo: "04/23/2025, 09:01:35 AM",
+  //   dateAgoString: "6 hours ago",
+  //   status: "To Review",
+  //   companyLogo: sampleLogos[0],
+  // },
 ];
 
 export const DEFAULT_JOBS2: Job[] = [
