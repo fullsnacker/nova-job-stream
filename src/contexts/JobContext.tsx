@@ -35,7 +35,6 @@ export const JobProvider = ({ children }: { children: ReactNode }) => {
   const [textFilter, setTextFilter] = useState<string>("");
   const [filteredJobs, setFilteredJobs] = useState<Job[]>([]);
   const [hasNewJobs, setHasNewJobs] = useState<boolean>(false);
-  const [loading, setLoading] = useState<boolean>(true);
 
   // Initialize jobs from localStorage or default
   useEffect(() => {
@@ -87,7 +86,7 @@ export const JobProvider = ({ children }: { children: ReactNode }) => {
     // Set up polling every 2 minutes
     const interval = setInterval(() => {
       checkForNewJobs();
-    }, 10 * 1000);
+    }, 5 * 60 * 1000);
 
     return () => clearInterval(interval);
   }, [jobs]);
@@ -97,7 +96,7 @@ export const JobProvider = ({ children }: { children: ReactNode }) => {
     console.log("Checking for recent jobs...");
     //creation an axios call
     axios
-      .get("http://localhost:3000/getRecentPositions")
+      .get("http://localhost:3000/getPositions")
       .then((response) => {
         const newJobs = response.data;
         console.log("response" + newJobs);
@@ -169,35 +168,6 @@ export const JobProvider = ({ children }: { children: ReactNode }) => {
       description: "All job data has been reset to defaults",
       duration: 5000,
     });
-    console.log("Checking for All jobs...");
-    //creation an axios call
-    axios
-      .get("http://localhost:3000/getAllPositions")
-      .then((response) => {
-        const newJobs = response.data;
-        console.log("response" + newJobs);
-
-        const filteredJobs = newJobs.filter(
-          (job) => !jobs.some((existing) => existing.id === job.id)
-        );
-
-        const existingJobs = jobs.map((job) => job.id);
-        const uniqueNewJobs = newJobs.filter(
-          (job) => !existingJobs.includes(job.id)
-        );
-
-        setJobs((prevJobs) => [...prevJobs, ...filteredJobs]);
-        setHasNewJobs(true);
-        playNotificationSound();
-        toast({
-          title: `New Job/s Listing`,
-          description: `${filteredJobs.length} Added`,
-          duration: 5000,
-        });
-      })
-      .catch((error) => {
-        console.error("Error fetching new jobs:", error);
-      });
   };
 
   const downloadJobsAsJson = () => {

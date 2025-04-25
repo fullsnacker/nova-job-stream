@@ -1,4 +1,3 @@
-
 import { useJobs } from "@/contexts/JobContext";
 import { useState } from "react";
 import { Job, JobStatus } from "@/types";
@@ -35,7 +34,10 @@ export function JobsTable() {
     setCurrentPage(pageNumber);
   };
 
-  const handleStatusChange = (jobId: string | undefined, newStatus: JobStatus) => {
+  const handleStatusChange = (
+    jobId: string | undefined,
+    newStatus: JobStatus
+  ) => {
     if (jobId) {
       updateJobStatus(jobId, newStatus);
     }
@@ -43,12 +45,16 @@ export function JobsTable() {
 
   const getStatusBadgeClass = (status: JobStatus | undefined) => {
     if (!status) return "status-to-review";
-    
+
     switch (status) {
-      case "To Review": return "status-to-review";
-      case "Rejected": return "status-rejected";
-      case "Accepted": return "status-accepted";
-      default: return "status-to-review";
+      case "To Review":
+        return "status-to-review";
+      case "Rejected":
+        return "status-rejected";
+      case "Accepted":
+        return "status-accepted";
+      default:
+        return "status-to-review";
     }
   };
 
@@ -59,18 +65,23 @@ export function JobsTable() {
           <TableHeader>
             <TableRow>
               <TableHead className="w-[60px]"></TableHead>
-              <TableHead>Position</TableHead>
               <TableHead>Company</TableHead>
+              <TableHead>Position</TableHead>
               <TableHead className="hidden md:table-cell">Location</TableHead>
               <TableHead className="hidden md:table-cell">Date</TableHead>
-              <TableHead className="hidden sm:table-cell">Status</TableHead>
-              <TableHead>Actions</TableHead>
+              <TableHead className="hidden w-[110px] sm:table-cell">
+                Status
+              </TableHead>
+              <TableHead className="w-[180px]">Actions</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
             {currentJobs.length === 0 ? (
               <TableRow>
-                <TableCell colSpan={7} className="text-center py-10 text-muted-foreground">
+                <TableCell
+                  colSpan={7}
+                  className="text-center py-10 text-muted-foreground"
+                >
                   No job listings found matching your criteria
                 </TableCell>
               </TableRow>
@@ -78,11 +89,16 @@ export function JobsTable() {
               currentJobs.map((job: Job) => (
                 <TableRow key={job.id}>
                   <TableCell>
-                    <a href={job.jobUrl} target="_blank" rel="noopener noreferrer" className="block w-10 h-10">
+                    <a
+                      // href={job.jobUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="block w-10 h-10"
+                    >
                       {job.companyLogo ? (
-                        <img 
-                          src={job.companyLogo} 
-                          alt={`${job.company} logo`} 
+                        <img
+                          src={job.companyLogo}
+                          alt={`${job.company} logo`}
                           className="w-10 h-10 object-contain rounded"
                         />
                       ) : (
@@ -92,23 +108,37 @@ export function JobsTable() {
                       )}
                     </a>
                   </TableCell>
+                  <TableCell>{job.company}</TableCell>
                   <TableCell className="font-medium">
                     <div className="flex flex-col">
-                      <span className="text-sm">{job.position}</span>
-                      {job.easyApply && (
-                        <span className="text-xs px-1.5 py-0.5 rounded inline-flex items-center easy-apply-badge w-fit mt-1">
-                          Easy Apply
-                        </span>
-                      )}
+                      <a
+                        href={job.jobUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="block"
+                      >
+                        <span className="text-sm">{job.position}</span>
+                        {job.easyApply && (
+                          <span className="text-xs px-1.5 py-0.5 rounded inline-flex items-center easy-apply-badge w-fit mt-1">
+                            Easy Apply
+                          </span>
+                        )}
+                      </a>
                     </div>
                   </TableCell>
-                  <TableCell>{job.company}</TableCell>
-                  <TableCell className="hidden md:table-cell">{job.location}</TableCell>
+
+                  <TableCell className="hidden md:table-cell">
+                    {job.location}
+                  </TableCell>
                   <TableCell className="hidden md:table-cell text-sm text-muted-foreground">
                     {job.dateAgoString}
                   </TableCell>
                   <TableCell className="hidden sm:table-cell">
-                    <span className={`text-xs px-2.5 py-0.5 rounded-full font-medium ${getStatusBadgeClass(job.status)}`}>
+                    <span
+                      className={`text-xs px-2.5 py-0.5 rounded-full font-medium ${getStatusBadgeClass(
+                        job.status
+                      )}`}
+                    >
                       {job.status || "To Review"}
                     </span>
                   </TableCell>
@@ -117,7 +147,11 @@ export function JobsTable() {
                       <Button
                         variant="ghost"
                         size="sm"
-                        className={job.status === "To Review" ? "bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-300" : ""}
+                        className={
+                          job.status !== "To Review"
+                            ? "bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-300"
+                            : "hidden"
+                        }
                         onClick={() => handleStatusChange(job.id, "To Review")}
                       >
                         Review
@@ -125,7 +159,11 @@ export function JobsTable() {
                       <Button
                         variant="ghost"
                         size="sm"
-                        className={job.status === "Accepted" ? "bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-300" : ""}
+                        className={
+                          job.status !== "Accepted"
+                            ? "bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-300"
+                            : "hidden"
+                        }
                         onClick={() => handleStatusChange(job.id, "Accepted")}
                       >
                         Accept
@@ -133,7 +171,11 @@ export function JobsTable() {
                       <Button
                         variant="ghost"
                         size="sm"
-                        className={job.status === "Rejected" ? "bg-red-100 dark:bg-red-900/30 text-red-800 dark:text-red-300" : ""}
+                        className={
+                          job.status !== "Rejected"
+                            ? "bg-red-100 dark:bg-red-900/30 text-red-800 dark:text-red-300"
+                            : "hidden"
+                        }
                         onClick={() => handleStatusChange(job.id, "Rejected")}
                       >
                         Reject
@@ -153,10 +195,14 @@ export function JobsTable() {
             <PaginationItem>
               <PaginationPrevious
                 onClick={() => handlePageChange(Math.max(1, currentPage - 1))}
-                className={currentPage === 1 ? "pointer-events-none opacity-50" : "cursor-pointer"}
+                className={
+                  currentPage === 1
+                    ? "pointer-events-none opacity-50"
+                    : "cursor-pointer"
+                }
               />
             </PaginationItem>
-            
+
             {[...Array(totalPages)].map((_, i) => (
               <PaginationItem key={i}>
                 <PaginationLink
@@ -167,11 +213,17 @@ export function JobsTable() {
                 </PaginationLink>
               </PaginationItem>
             ))}
-            
+
             <PaginationItem>
               <PaginationNext
-                onClick={() => handlePageChange(Math.min(totalPages, currentPage + 1))}
-                className={currentPage === totalPages ? "pointer-events-none opacity-50" : "cursor-pointer"}
+                onClick={() =>
+                  handlePageChange(Math.min(totalPages, currentPage + 1))
+                }
+                className={
+                  currentPage === totalPages
+                    ? "pointer-events-none opacity-50"
+                    : "cursor-pointer"
+                }
               />
             </PaginationItem>
           </PaginationContent>
