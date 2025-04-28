@@ -90,7 +90,7 @@ export const JobProvider = ({ children }: { children: ReactNode }) => {
     // Set up polling every 2 minutes
     const interval = setInterval(() => {
       checkForNewJobs();
-    }, 60 * 1000);
+    }, 5 * 60 * 1000);
 
     return () => clearInterval(interval);
   }, [jobs]);
