@@ -1,4 +1,3 @@
-
 import { useTheme } from "@/contexts/ThemeContext";
 import { useJobs } from "@/contexts/JobContext";
 import { Button } from "@/components/ui/button";
@@ -6,7 +5,14 @@ import { Moon, Sun, Bell, Download, RotateCcw } from "lucide-react";
 
 export function Header() {
   const { theme, toggleTheme } = useTheme();
-  const { hasNewJobs, clearNotification, resetToDefaults, downloadJobsAsJson } = useJobs();
+  const {
+    hasNewJobs,
+    lastUpdated,
+    loading,
+    clearNotification,
+    resetToDefaults,
+    downloadJobsAsJson,
+  } = useJobs();
 
   return (
     <header className="w-full border-b">
@@ -17,10 +23,15 @@ export function Header() {
           </h1>
         </div>
         <div className="flex items-center gap-2">
+          {loading
+            ? "Loading..."
+            : lastUpdated
+            ? `Last updated: ${lastUpdated}`
+            : ""}
           {hasNewJobs && (
-            <Button 
-              variant="ghost" 
-              size="icon" 
+            <Button
+              variant="ghost"
+              size="icon"
               onClick={clearNotification}
               className="relative"
             >

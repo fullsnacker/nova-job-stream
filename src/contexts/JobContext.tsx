@@ -19,6 +19,8 @@ interface JobContextType {
   statusFilter: string;
   textFilter: string;
   hasNewJobs: boolean;
+  lastUpdated: string;
+  loading: boolean;
   setStatusFilter: (status: string) => void;
   setTextFilter: (text: string) => void;
   updateJobStatus: (jobId: string, status: JobStatus) => void;
@@ -35,6 +37,8 @@ export const JobProvider = ({ children }: { children: ReactNode }) => {
   const [textFilter, setTextFilter] = useState<string>("");
   const [filteredJobs, setFilteredJobs] = useState<Job[]>([]);
   const [hasNewJobs, setHasNewJobs] = useState<boolean>(false);
+  const [lastUpdated, setLastUpdated] = useState<string>("");
+  const [loading, setLoading] = useState<boolean>(false);
 
   // Initialize jobs from localStorage or default
   useEffect(() => {
@@ -94,6 +98,7 @@ export const JobProvider = ({ children }: { children: ReactNode }) => {
   // Simulated function to check for new jobs
   const checkForNewJobs = () => {
     console.log("Checking for recent jobs...");
+    setLoading(true);
     //creation an axios call
     axios
       .get("http://localhost:3000/getPositions")
@@ -107,12 +112,10 @@ export const JobProvider = ({ children }: { children: ReactNode }) => {
         //calculate timeDiffInMinutes for each complete job
         completeJobs.forEach((job) => {
           const postDate = new Date(job.parsedDateAgo);
-          console.log(job.parsedDateAgo);
           const currentDate = new Date();
           const timeDiffInMinutes = Math.floor(
             (currentDate.getTime() - postDate.getTime()) / 60000
           );
-          console.log(timeDiffInMinutes);
           if (timeDiffInMinutes > 60) {
             job.timeDiffInMinutes = `${Math.floor(
               timeDiffInMinutes / 60
@@ -141,6 +144,12 @@ export const JobProvider = ({ children }: { children: ReactNode }) => {
           });
         }
         setJobs(completeJobs);
+        setLastUpdated(
+          new Date().toLocaleString("es-AR", {
+            timeZone: "America/Argentina/Buenos_Aires",
+          })
+        );
+        setLoading(false);
       })
       .catch((error) => {
         console.error("Error fetching new jobs:", error);
@@ -222,6 +231,8 @@ export const JobProvider = ({ children }: { children: ReactNode }) => {
     statusFilter,
     textFilter,
     hasNewJobs,
+    lastUpdated,
+    loading,
     setStatusFilter,
     setTextFilter,
     updateJobStatus,
