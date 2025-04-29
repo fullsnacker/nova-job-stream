@@ -116,13 +116,14 @@ export const JobProvider = ({ children }: { children: ReactNode }) => {
           const timeDiffInMinutes = Math.floor(
             (currentDate.getTime() - postDate.getTime()) / 60000
           );
-          if (timeDiffInMinutes > 60) {
-            job.timeDiffInMinutes = `${Math.floor(
+          if (timeDiffInMinutes >= 60) {
+            job.dateAgoString = `${Math.floor(
               timeDiffInMinutes / 60
             )} hours ago`;
           } else {
-            job.timeDiffInMinutes = `${timeDiffInMinutes} minutes ago`;
+            job.dateAgoString = `${timeDiffInMinutes} minutes ago`;
           }
+          job.timeDiffInMinutes = timeDiffInMinutes;
         });
 
         if (filteredJobs.length > 0) {

@@ -135,7 +135,7 @@ export function JobsTable() {
                     {job.parsedDateAgo}
                   </TableCell>
                   <TableCell className="hidden md:table-cell text-sm text-muted-foreground">
-                    {job.timeDiffInMinutes}
+                    {job.dateAgoString}
                   </TableCell>
                   <TableCell className="hidden sm:table-cell">
                     <span
