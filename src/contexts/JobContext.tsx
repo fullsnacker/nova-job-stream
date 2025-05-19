@@ -88,9 +88,11 @@ export const JobProvider = ({ children }: { children: ReactNode }) => {
     }
 
     // Sort by post date (newest first)
-    result = [...result].sort(
-      (a, b) => new Date(b.postDate).getTime() - new Date(a.postDate).getTime()
-    );
+    // result = [...result].sort(
+    //   (a, b) =>
+    //     new Date(b.timeDiffInMinutes).getTime() -
+    //     new Date(a.timeDiffInMinutes).getTime()
+    // );
 
     setFilteredJobs(result);
   }, [jobs, statusFilter, textFilter]);
@@ -133,17 +135,18 @@ export const JobProvider = ({ children }: { children: ReactNode }) => {
               : `${timeDiffInMinutes} minutes ago`,
           status: data.status,
           companyLogo: data.companyLogo,
-          timeDiffInMinutes: timeDiffInMinutes.toString(),
+          timeDiffInMinutes: timeDiffInMinutes,
         } as Job;
       });
+
+      jobsData.sort((a, b) => a.timeDiffInMinutes - b.timeDiffInMinutes);
+
+      console.log(jobsData);
+
       const jobsNewCount = jobsData.length;
       if (jobsNewCount > jobsInitialCount) {
         //sort complete jobs by timeDiffInMinutes
-        jobsData.sort(
-          (a, b) =>
-            new Date(a.timeDiffInMinutes).getTime() -
-            new Date(b.timeDiffInMinutes).getTime()
-        );
+
         setJobs(jobsData);
         setHasNewJobs(true);
         playNotificationSound();

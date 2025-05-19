@@ -13,5 +13,5 @@ export interface Job {
   dateAgoString: string;
   status?: JobStatus;
   companyLogo?: string;
-  timeDiffInMinutes?: string;
+  timeDiffInMinutes?: number;
 }
