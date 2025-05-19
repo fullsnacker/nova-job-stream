@@ -144,10 +144,8 @@ export const JobProvider = ({ children }: { children: ReactNode }) => {
       console.log(jobsData);
 
       const jobsNewCount = jobsData.length;
+      setJobs(jobsData);
       if (jobsNewCount > jobsInitialCount) {
-        //sort complete jobs by timeDiffInMinutes
-
-        setJobs(jobsData);
         setHasNewJobs(true);
         playNotificationSound();
         toast({
