@@ -12,7 +12,13 @@ import { DEFAULT_JOBS, LOCAL_STORAGE_KEY } from "@/constants";
 
 import { v4 as uuidv4 } from "uuid";
 import { toast } from "@/components/ui/use-toast";
-import { collection, getDocs } from "firebase/firestore/lite";
+import {
+  collection,
+  doc,
+  getDoc,
+  getDocs,
+  writeBatch,
+} from "firebase/firestore/lite";
 import { db } from "@/integrations/firebase/client";
 
 interface JobContextType {
@@ -120,11 +126,11 @@ export const JobProvider = ({ children }: { children: ReactNode }) => {
           location: data.location,
           jobUrl: data.jobUrl,
           easyApply: data.easyApply,
-          parsedDateAgo:
+          parsedDateAgo: data.parsedDateAgo,
+          dateAgoString:
             timeDiffInMinutes >= 60
               ? `${Math.floor(timeDiffInMinutes / 60)} hours ago`
               : `${timeDiffInMinutes} minutes ago`,
-          dateAgoString: data.dateAgoString,
           status: data.status,
           companyLogo: data.companyLogo,
           timeDiffInMinutes: timeDiffInMinutes.toString(),
@@ -168,16 +174,34 @@ export const JobProvider = ({ children }: { children: ReactNode }) => {
     }
   };
 
-  const updateJobStatus = (jobId: string, status: JobStatus) => {
+  const updateJobStatus = async (jobId: string, status: JobStatus) => {
     setJobs((prevJobs) =>
       prevJobs.map((job) => (job.id === jobId ? { ...job, status } : job))
     );
+    // Update the job status in Firestore
+    await updateFirebaseJob(jobId, status);
+
     clearNotification();
     toast({
       title: "Job Status Updated",
       description: `Job status has been updated to ${status}`,
       duration: 5000,
     });
+  };
+
+  const updateFirebaseJob = async (id: string, status: string) => {
+    const jobRef = doc(db, "jobs", id);
+    const jobDoc = await getDoc(jobRef);
+    if (jobDoc.exists()) {
+      console.log("Updating existing job...");
+      const jobData = jobDoc.data();
+      jobData.status = status;
+      jobData.changeStatusDate = new Date().toLocaleString();
+      await writeBatch(db).update(jobRef, jobData).commit();
+      console.log("Job updated successfully on Firestore");
+    } else {
+      console.log("Job not found in Firestore");
+    }
   };
 
   const resetToDefaults = () => {
