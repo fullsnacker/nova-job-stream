@@ -180,7 +180,8 @@ export const JobProvider = ({ children }: { children: ReactNode }) => {
       prevJobs.map((job) => (job.id === jobId ? { ...job, status } : job))
     );
     // Update the job status in Firestore
-    await updateFirebaseJob(jobId, status);
+
+    // await updateFirebaseJob(jobId, status);
 
     clearNotification();
     toast({
