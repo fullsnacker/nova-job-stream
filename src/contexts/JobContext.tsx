@@ -47,8 +47,8 @@ export const JobProvider = ({ children }: { children: ReactNode }) => {
   const [hasNewJobs, setHasNewJobs] = useState<boolean>(false);
   const [lastUpdated, setLastUpdated] = useState<string>("");
   const [loading, setLoading] = useState<boolean>(false);
+  const [start, setStart] = useState<boolean>(false);
 
-  // Initialize jobs from localStorage or default
   useEffect(() => {
     const storedJobs = localStorage.getItem(LOCAL_STORAGE_KEY);
     const storedJobsCount = storedJobs ? JSON.parse(storedJobs).length : 0;
@@ -57,26 +57,22 @@ export const JobProvider = ({ children }: { children: ReactNode }) => {
     } else {
       setJobs(DEFAULT_JOBS);
     }
-    fetchJobsFromFirestore(storedJobsCount);
+    setStart(true);
   }, []);
 
-  // Save jobs to localStorage when changed
   useEffect(() => {
     if (jobs.length > 0) {
       localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(jobs));
     }
   }, [jobs]);
 
-  // Filter jobs when filters or jobs change
   useEffect(() => {
     let result = jobs;
 
-    // Apply status filter
     if (statusFilter !== "All") {
       result = result.filter((job) => job.status === statusFilter);
     }
 
-    // Apply text filter
     if (textFilter) {
       const searchText = textFilter.toLowerCase();
       result = result.filter(
@@ -87,13 +83,6 @@ export const JobProvider = ({ children }: { children: ReactNode }) => {
       );
     }
 
-    // Sort by post date (newest first)
-    // result = [...result].sort(
-    //   (a, b) =>
-    //     new Date(b.timeDiffInMinutes).getTime() -
-    //     new Date(a.timeDiffInMinutes).getTime()
-    // );
-
     setFilteredJobs(result);
   }, [jobs, statusFilter, textFilter]);
 
@@ -101,10 +90,20 @@ export const JobProvider = ({ children }: { children: ReactNode }) => {
     // Set up polling every 2 minutes
     const interval = setInterval(() => {
       fetchJobsFromFirestore();
-    }, 2 * 60 * 1000);
+    }, 5 * 60 * 1000);
 
     return () => clearInterval(interval);
   }, [jobs]);
+
+  useEffect(() => {
+    if (start) {
+      const storedJobs = localStorage.getItem(LOCAL_STORAGE_KEY);
+      const storedJobsCount = localStorage.getItem(LOCAL_STORAGE_KEY)
+        ? JSON.parse(storedJobs).length
+        : 0;
+      fetchJobsFromFirestore(storedJobsCount);
+    }
+  }, [start]);
 
   const fetchJobsFromFirestore = async (initialCount = 0) => {
     setLoading(true);
@@ -141,9 +140,13 @@ export const JobProvider = ({ children }: { children: ReactNode }) => {
 
       jobsData.sort((a, b) => a.timeDiffInMinutes - b.timeDiffInMinutes);
 
-      console.log(jobsData);
-
       const jobsNewCount = jobsData.length;
+      jobsData.forEach((job) => {
+        const existingJob = jobs.find((j) => j.id === job.id);
+        if (existingJob) {
+          job.status = existingJob.status;
+        }
+      });
       setJobs(jobsData);
       if (jobsNewCount > jobsInitialCount) {
         setHasNewJobs(true);
@@ -154,11 +157,16 @@ export const JobProvider = ({ children }: { children: ReactNode }) => {
           duration: 5000,
         });
       }
-      setLastUpdated(
-        new Date().toLocaleString("es-AR", {
-          timeZone: "America/Argentina/Buenos_Aires",
-        })
-      );
+      const formattedDate = new Date().toLocaleString("es-AR", {
+        timeZone: "America/Argentina/Buenos_Aires",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: true,
+      });
+      setLastUpdated(formattedDate);
       setLoading(false);
     } catch (error) {
       console.error("Error fetching jobs from Firestore:", error);
@@ -180,7 +188,7 @@ export const JobProvider = ({ children }: { children: ReactNode }) => {
       prevJobs.map((job) => (job.id === jobId ? { ...job, status } : job))
     );
     // Update the job status in Firestore
-    await updateFirebaseJob(jobId, status);
+    // await updateFirebaseJob(jobId, status);
 
     clearNotification();
     toast({
@@ -194,19 +202,15 @@ export const JobProvider = ({ children }: { children: ReactNode }) => {
     const jobRef = doc(db, "jobs", id);
     const jobDoc = await getDoc(jobRef);
     if (jobDoc.exists()) {
-      console.log("Updating existing job...");
       const jobData = jobDoc.data();
       jobData.status = status;
       jobData.changeStatusDate = new Date().toLocaleString();
       await writeBatch(db).update(jobRef, jobData).commit();
-      console.log("Job updated successfully on Firestore");
-    } else {
-      console.log("Job not found in Firestore");
     }
   };
 
   const resetToDefaults = () => {
-    localStorage.removeItem(LOCAL_STORAGE_KEY);
+    // localStorage.removeItem(LOCAL_STORAGE_KEY);
     setStatusFilter("To Review");
     setTextFilter("");
     toast({

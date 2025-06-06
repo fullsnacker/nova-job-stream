@@ -1,15 +1,14 @@
-
 import { useTheme } from "@/contexts/ThemeContext";
 import { useJobs } from "@/contexts/JobContext";
 import { Button } from "@/components/ui/button";
 import { Moon, Sun, Bell, Download, RotateCcw, User } from "lucide-react";
 import { Link } from "react-router-dom";
-import { 
-  DropdownMenu, 
-  DropdownMenuContent, 
-  DropdownMenuItem, 
-  DropdownMenuSeparator, 
-  DropdownMenuTrigger 
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 
 export function Header() {
@@ -32,14 +31,14 @@ export function Header() {
       <div className="container flex h-16 items-center justify-between px-4 md:px-6">
         <div className="flex items-center gap-2">
           <h1 className="text-xl font-bold tracking-tight text-foreground">
-            <span className="text-primary">Nova</span> Job Stream
+            <span className="text-primary">Linkedin</span> Job Board
           </h1>
         </div>
         <div className="flex items-center gap-2">
           {loading
             ? "Loading..."
             : lastUpdated
-            ? `Last updated: ${lastUpdated}`
+            ? `Last Update: ${lastUpdated}`
             : ""}
           {hasNewJobs && (
             <Button
@@ -68,8 +67,8 @@ export function Header() {
               <Sun className="h-5 w-5" />
             )}
           </Button>
-          
-          {isAuthenticated ? (
+
+          {/* {isAuthenticated ? (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="ghost" size="icon" className="relative">
@@ -93,7 +92,7 @@ export function Header() {
             <Button variant="ghost" size="sm" asChild>
               <Link to="/login">Iniciar sesión</Link>
             </Button>
-          )}
+          )} */}
         </div>
       </div>
     </header>

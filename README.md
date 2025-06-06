@@ -1,73 +1,75 @@
-# Welcome to your Lovable project
+# Nova Job Stream (LinkedIn Job Board)
 
-## Project info
+🚀 **Accede fácilmente a las últimas ofertas de trabajo de LinkedIn, organízalas y postúlate más rápido.**
 
-**URL**: https://lovable.dev/projects/32e5e195-0d40-406b-ae61-8213fb2db260
+## 📌 Descripción
 
-## How can I edit this code?
+**Nova Job Stream** es un tablero de empleo que recopila ofertas laborales de LinkedIn, permitiéndote:  
+✔ **Explorar** nuevas posiciones actualizadas cada **5 minutos**.  
+✔ **Filtrar y buscar** entre las ofertas disponibles.  
+✔ **Organizar** las postulaciones con estados:
 
-There are several ways of editing your application.
+- **🔍 To Review** (por defecto)
+- **✅ Accepted** (para guardar como favoritas)
+- **❌ Rejected** (descartadas)  
+  ✔ **Guardar tu progreso** localmente (LocalStorage) para una experiencia personalizada.
 
-**Use Lovable**
+Ideal para buscadores de empleo que quieren optimizar su proceso de aplicación.
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/32e5e195-0d40-406b-ae61-8213fb2db260) and start prompting.
+## 🔧 Tecnologías
 
-Changes made via Lovable will be committed automatically to this repo.
+- **Frontend:** ReactJS + TypeScript
+- **Estilos:** Tailwind CSS
+- **Base de datos:** Firestore (almacenamiento de ofertas)
+- **Actualización automática:** Proceso externo que actualiza las ofertas cada 5 min.
 
-**Use your preferred IDE**
+## 🚀 Cómo Empezar
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+### Clonar el Repositorio
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+```bash
+git clone https://github.com/fullsnacker/nova-job-stream.git
+cd nova-job-stream
+```
 
-Follow these steps:
+### Instalar Dependencias
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+```bash
+npm install
+```
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+### Ejecutar en Entorno Local
 
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+```bash
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+El proyecto estará disponible en `http://localhost:5173` (o el puerto que configure Vite).
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+### Versión en Producción
 
-**Use GitHub Codespaces**
+📌 **Prueba la aplicación desplegada aquí:**  
+👉 [https://jobhunter-six.vercel.app/](https://jobhunter-six.vercel.app/)
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+## 🎯 Cómo Usar
 
-## What technologies are used for this project?
+1. **Explora** las ofertas recientes.
+2. **Filtra** por palabras clave o empresas.
+3. **Marca** las posiciones como _Accepted_, _Rejected_ o déjalas en _To Review_.
+4. **Tus cambios se guardan automáticamente** en tu navegador.
 
-This project is built with:
+## 💡 ¿Quieres Contribuir?
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+¡Todas las ideas son bienvenidas! Si quieres:
 
-## How can I deploy this project?
+- **Reportar un bug** → Abre un **issue**.
+- **Sugerir una mejora** → ¡Comenta o haz un PR!
+- **Agregar funcionalidades** → ¡Contribuciones abiertas!
 
-Simply open [Lovable](https://lovable.dev/projects/32e5e195-0d40-406b-ae61-8213fb2db260) and click on Share -> Publish.
+🌟 **¡Ayuda a otros a encontrar su próximo trabajo de manera más eficiente!**
 
-## Can I connect a custom domain to my Lovable project?
+---
 
-Yes, you can!
+📌 **Nota:** Este proyecto no está afiliado a LinkedIn, es una herramienta independiente para facilitar la búsqueda de empleo.
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+🔗 **¡Empieza a explorar oportunidades ahora!** 🚀
