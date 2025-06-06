@@ -1,4 +1,4 @@
-# Nova Job Stream (LinkedIn Job Board)
+# Nova Job Stream
 
 🚀 **Accede fácilmente a las últimas ofertas de trabajo de LinkedIn, organízalas y postúlate más rápido.**
 
