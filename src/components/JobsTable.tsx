@@ -49,10 +49,12 @@ export function JobsTable() {
     switch (status) {
       case "To Review":
         return "status-to-review";
-      case "Rejected":
-        return "status-rejected";
-      case "Accepted":
-        return "status-accepted";
+      case "Not Applicable":
+        return "status-not-applicable";
+      case "Applied":
+        return "status-applied";
+      case "Expired":
+        return "status-expired";
       default:
         return "status-to-review";
     }
@@ -164,23 +166,38 @@ export function JobsTable() {
                         variant="ghost"
                         size="sm"
                         className={
-                          job.status !== "Accepted"
+                          job.status !== "Applied"
                             ? "bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-300"
                             : "hidden"
                         }
-                        onClick={() => handleStatusChange(job.id, "Accepted")}
+                        onClick={() => handleStatusChange(job.id, "Applied")}
                       >
-                        Accept
+                        Apply
+                      </Button>
+
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        className={
+                          job.status !== "Expired"
+                            ? "bg-yellow-500 dark:bg-yellow-700/30 text-yellow-800 dark:text-red-300"
+                            : "hidden"
+                        }
+                        onClick={() => handleStatusChange(job.id, "Expired")}
+                      >
+                        Expired
                       </Button>
                       <Button
                         variant="ghost"
                         size="sm"
                         className={
-                          job.status !== "Rejected"
+                          job.status !== "Not Applicable"
                             ? "bg-red-100 dark:bg-red-900/30 text-red-800 dark:text-red-300"
                             : "hidden"
                         }
-                        onClick={() => handleStatusChange(job.id, "Rejected")}
+                        onClick={() =>
+                          handleStatusChange(job.id, "Not Applicable")
+                        }
                       >
                         Reject
                       </Button>

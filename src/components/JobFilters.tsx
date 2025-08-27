@@ -1,4 +1,3 @@
-
 import { useJobs } from "@/contexts/JobContext";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -25,7 +24,9 @@ export function JobFilters() {
   return (
     <div className="flex flex-col sm:flex-row gap-4 w-full mb-6">
       <div className="flex-1">
-        <Label htmlFor="search" className="sr-only">Search Jobs</Label>
+        <Label htmlFor="search" className="sr-only">
+          Search Jobs
+        </Label>
         <div className="relative">
           <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
           <Input
@@ -37,7 +38,9 @@ export function JobFilters() {
         </div>
       </div>
       <div className="w-full sm:w-48">
-        <Label htmlFor="status-filter" className="sr-only">Filter by status</Label>
+        <Label htmlFor="status-filter" className="sr-only">
+          Filter by status
+        </Label>
         <Select value={statusFilter} onValueChange={handleStatusChange}>
           <SelectTrigger id="status-filter">
             <SelectValue placeholder="Filter by status" />
@@ -45,8 +48,9 @@ export function JobFilters() {
           <SelectContent>
             <SelectItem value="All">All Statuses</SelectItem>
             <SelectItem value="To Review">To Review</SelectItem>
-            <SelectItem value="Accepted">Accepted</SelectItem>
-            <SelectItem value="Rejected">Rejected</SelectItem>
+            <SelectItem value="Applied">Applied</SelectItem>
+            <SelectItem value="Expired">Expired</SelectItem>
+            <SelectItem value="Not Applicable">Not Applicable</SelectItem>
           </SelectContent>
         </Select>
       </div>

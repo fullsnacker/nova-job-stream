@@ -1,4 +1,4 @@
-export type JobStatus = "To Review" | "Rejected" | "Accepted";
+export type JobStatus = "To Review" | "Not Applicable" | "Applied" | "Expired";
 
 export interface Job {
   id?: string;
